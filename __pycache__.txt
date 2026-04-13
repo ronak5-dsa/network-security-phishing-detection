@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+logs/
+Artifacts/
+prediction_output/
+.env
