@@ -27,7 +27,9 @@ import mlflow
 from urllib.parse import urlparse
 
 import dagshub
-#dagshub.init(repo_owner='krishnaik06', repo_name='networksecurity', mlflow=True)
+dagshub.init(repo_owner='ronak5-dsa', repo_name='network-security-phishing-detection', mlflow=True)
+
+
 
 os.environ["MLFLOW_TRACKING_URI"]="https://dagshub.com/krishnaik06/networksecurity.mlflow"
 os.environ["MLFLOW_TRACKING_USERNAME"]="krishnaik06"
@@ -130,7 +132,10 @@ class ModelTrainer:
         y_test_pred=best_model.predict(x_test)
         classification_test_metric=get_classification_score(y_true=y_test,y_pred=y_test_pred)
 
-        self.track_mlflow(best_model,classification_test_metric)
+        try:
+           self.track_mlflow(best_model, classification_train_metric)
+        except Exception as e:
+            logging.warning(f"MLflow tracking failed: {e}")
 
         preprocessor = load_object(file_path=self.data_transformation_artifact.transformed_object_file_path)
             
